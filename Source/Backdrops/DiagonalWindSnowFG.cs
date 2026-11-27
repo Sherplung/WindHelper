@@ -74,10 +74,9 @@ internal class DiagonalWindSnowFG : Backdrop
     {
         base.Update(scene);
         if (scene is not Level level) return;
-        Utils.AddExtendedWindControllerIfNone(scene, out ExtendedWindController windController);
+        if (scene.Tracker.GetEntity<ExtendedWindController>() is not { } windController) return;
 
         visibleFade = Calc.Approach(visibleFade, IsVisible(level) ? 1 : 0, Engine.DeltaTime * 2f);
-
         feltWind = level.Wind;
         if (WindHelperModule.CrystallineHelperLoaded)
         {

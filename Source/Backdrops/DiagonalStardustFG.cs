@@ -63,7 +63,7 @@ public class DiagonalStardustFG : Backdrop
     {
         base.Update(scene);
         if (scene is not Level level) return;
-        Utils.AddExtendedWindControllerIfNone(scene, out ExtendedWindController windController);
+        if (scene.Tracker.GetEntity<ExtendedWindController>() is not { } windController) return;
 
         feltWind = level.Wind;
         if (WindHelperModule.CrystallineHelperLoaded)

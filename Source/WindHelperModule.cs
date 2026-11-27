@@ -1,4 +1,6 @@
-﻿namespace Celeste.Mod.WindHelper;
+﻿using System.Reflection;
+
+namespace Celeste.Mod.WindHelper;
 
 public class WindHelperModule : EverestModule
 {
@@ -18,7 +20,7 @@ public class WindHelperModule : EverestModule
         Instance = this;
         #if DEBUG
             // debug builds use verbose logging
-            Logger.SetLogLevel(nameof(WindHelperModule), LogLevel.Debug);
+            Logger.SetLogLevel(nameof(WindHelper), LogLevel.Debug);
         #else
             // release builds use info logging to reduce spam in log files
             Logger.SetLogLevel(nameof(WindHelperModule), LogLevel.Info);

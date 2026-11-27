@@ -1,4 +1,6 @@
-﻿namespace Celeste.Mod.WindHelper.Extras;
+﻿using IL.Celeste;
+
+namespace Celeste.Mod.WindHelper.Extras;
 
 public static class Utils
 {
@@ -55,14 +57,12 @@ public static class Utils
         return Input.GetAimVector();
     }
 
-    [UsedImplicitly]
     internal static bool ExtendedWindControllerExists(Scene scene, out ExtendedWindController WindController)
     {
         WindController = scene.Tracker.GetEntity<ExtendedWindController>();
         return WindController is not null;
     }
 
-    [UsedImplicitly]
     internal static void AddExtendedWindControllerIfNone(Scene scene, out ExtendedWindController WindController)
     {
         if (!LoadExtendedWindController.WindHelperIsNeeded)
@@ -76,7 +76,7 @@ public static class Utils
             WindController = windController;
             return;
         }
-
+        Logger.Log(LogLevel.Debug, $"{nameof(WindHelper)}/{nameof(Utils)}", "Added ExtendedWindController to scene");
         WindController = new ExtendedWindController();
         scene.Add(WindController);
     }
@@ -87,18 +87,18 @@ public static class Utils
     [UsedImplicitly]
     internal static void LogError(string message)
     {
-        Logger.Log(LogLevel.Error, "Wind Helper", message);
+        Logger.Log(LogLevel.Error, $"{nameof(WindHelper)}", message);
     }
 
     [UsedImplicitly]
     internal static void LogDebug(string message)
     {
-        Logger.Log(LogLevel.Debug, "Wind Helper", message);
+        Logger.Log(LogLevel.Debug, $"{nameof(WindHelper)}", message);
     }
 
     [UsedImplicitly]
     internal static void LogInfo(string message)
     {
-        Logger.Log(LogLevel.Info, "Wind Helper", message);
+        Logger.Log(LogLevel.Info, $"{nameof(WindHelper)}", message);
     }
 }

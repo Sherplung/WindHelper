@@ -1,4 +1,6 @@
-﻿namespace Celeste.Mod.WindHelper.Extras;
+﻿using Celeste.Mod.WindHelper.Backdrops;
+
+namespace Celeste.Mod.WindHelper.Extras;
 
 public static class LoadExtendedWindController
 {
@@ -51,9 +53,13 @@ public static class LoadExtendedWindController
 
         if (level.windController is not null && (level.windController.GetType() != typeof(ExtendedWindController)))
         {
+            Logger.Log(LogLevel.Debug, $"{nameof(WindHelper)}/{nameof(LoadExtendedWindController)}", "Removed level.windController");
             level.windController.RemoveSelf();
         }
+
+        Logger.Log(LogLevel.Debug, $"{nameof(WindHelper)}/{nameof(LoadExtendedWindController)}", "ExtendedWindController loaded");
         level.Add(level.windController = new ExtendedWindController(level.Session.LevelData.WindPattern));
+
         if (playerIntro == Player.IntroTypes.Transition) return;
 
         level.windController.SetStartPattern();

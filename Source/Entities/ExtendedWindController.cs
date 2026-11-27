@@ -46,6 +46,7 @@ public class ExtendedWindController : WindController
             customPatternWind = Vector2.Zero;
             totalAddedWind = Vector2.Zero;
         };
+        Logger.Log(LogLevel.Debug, $"{nameof(WindHelper)}/{nameof(ExtendedWindController)}", "ExtendedWindController constructed");
     }
 
     public ExtendedWindController() : this(Patterns.None)
